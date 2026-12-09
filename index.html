@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C# + POO · Clase 1</title>
+<meta name="description" content="Clase 1: configuración de C# y fundamentos de POO. Presentación con estilo pixel art.">
+<link rel="preload" href="fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
+
+<main id="stage">
+
+  <!-- 1 · PORTADA -->
+  <section class="slide" data-hud="1up">
+    <div class="title-screen">
+      <h1 class="big glitch" data-text="C# + POO">C# + POO</h1>
+      <p class="clase a" style="--i:2">CLASE 1</p>
+      <p class="sub a" style="--i:3">CONFIGURACIÓN DE C# Y FUNDAMENTOS DE POO</p>
+      <p class="press blink a" style="--i:5">PRESS START</p>
+      <p class="hint a" style="--i:6">[ ENTER / → / clic ]</p>
+      <div class="road" aria-hidden="true">
+        <i class="spr drive d1" data-s="car" data-c="#ff3b1f" data-px="7"></i>
+        <i class="spr drive d2" data-s="car" data-c="#2f6bff" data-px="7"></i>
+        <i class="spr drive d3" data-s="car" data-c="#39ff14" data-px="7"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · MISIÓN -->
+  <section class="slide" data-level="0" data-hud="1up">
+    <h2 class="title" data-type>MISIÓN DE HOY</h2>
+    <div class="card c-yellow a" style="--i:1">
+      <h3>OBJETIVO</h3>
+      <ul class="goals">
+        <li class="a" style="--i:2">Configurar el entorno en C#.</li>
+        <li class="a" style="--i:3">Entender clase, objeto, atributo y método.</li>
+        <li class="a" style="--i:4">Crear la clase base Vehiculo.</li>
+      </ul>
+    </div>
+    <p class="kicker a" style="--i:5">MAPA DE NIVELES</p>
+    <div class="map">
+      <div class="track"><span></span></div>
+      <i class="spr rider" data-s="car" data-c="#ffd800" data-px="5"></i>
+      <div class="node a" style="--i:5;--n:0"><b>1</b><small>NIVEL 1</small><em>Entorno</em></div>
+      <div class="node a" style="--i:5;--n:1"><b>2</b><small>NIVEL 2</small><em>Clases y objetos</em></div>
+      <div class="node a" style="--i:5;--n:2"><b>3</b><small>NIVEL 3</small><em>Clase Vehiculo</em></div>
+      <div class="node a" style="--i:5;--n:3"><b>4</b><small>NIVEL 4</small><em>Crear objetos</em></div>
+      <div class="node a" style="--i:5;--n:4"><b>5</b><small>NIVEL 5</small><em>Práctica</em></div>
+      <div class="node a" style="--i:5;--n:5"><b>6</b><small>NIVEL 6</small><em>Kahoot</em></div>
+    </div>
+  </section>
+
+  <!-- 3 · NIVEL 1 -->
+  <section class="slide" data-level="1">
+    <h2 class="title" data-type>NIVEL 1: PREPARAR EL ENTORNO</h2>
+    <div class="row">
+      <div class="win term a" style="--i:1">
+        <div class="win-bar"><span>Terminal de Visual Studio Code</span><i></i></div>
+        <div class="term-body">
+          <div class="tl"><span class="pr">PS C:\&gt;</span> <span data-type data-delay="900">dotnet new console -n CursoPOO</span></div>
+          <div class="tl"><span class="pr">PS C:\&gt;</span> <span data-type data-delay="2600">cd CursoPOO</span></div>
+          <div class="tl"><span class="pr">PS C:\CursoPOO&gt;</span> <span data-type data-delay="3700">dotnet run</span></div>
+          <div class="tl out"><span data-type data-delay="4800">Hello, World!</span></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card c-cyan a" style="--i:3"><h3>dotnet new console</h3><p>Crea un proyecto básico listo para programar en C#.</p></div>
+        <div class="card c-pink a" style="--i:4"><h3>dotnet run</h3><p>Compila y ejecuta el programa.</p></div>
+        <div class="card c-green a" style="--i:5"><h3>Program.cs</h3><p>Aquí escribiremos todo el código de hoy.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · NIVEL 2: CLASE Y OBJETO -->
+  <section class="slide" data-level="2">
+    <h2 class="title" data-type>NIVEL 2: CLASE Y OBJETO</h2>
+    <div class="row mid">
+      <div class="card c-cyan w-class a" style="--i:1">
+        <h3>CLASE</h3>
+        <div class="blueprint"></div>
+        <p class="cname">Vehiculo</p>
+        <p class="note">El plano o molde</p>
+      </div>
+      <div class="arrow a" style="--i:3">
+        <i class="spr" data-s="arrow" data-c="#ffd800" data-px="7"></i>
+        <span class="blink">new</span>
+      </div>
+      <div class="card c-pink w-objs a" style="--i:2">
+        <h3>OBJETOS</h3>
+        <div class="cars">
+          <figure class="drop" style="--k:0"><i class="spr bob" data-s="car" data-c="#ff3b1f" data-px="7"></i><figcaption style="color:#ff3b1f">v1</figcaption></figure>
+          <figure class="drop" style="--k:1"><i class="spr bob" data-s="car" data-c="#2f6bff" data-px="7"></i><figcaption style="color:#2f6bff">v2</figcaption></figure>
+          <figure class="drop" style="--k:2"><i class="spr bob" data-s="car" data-c="#39ff14" data-px="7"></i><figcaption style="color:#39ff14">v3</figcaption></figure>
+        </div>
+        <p class="note">Piezas fabricadas con ese plano</p>
+      </div>
+    </div>
+    <p class="banner green a" style="--i:8">UN PLANO = MUCHOS OBJETOS INDEPENDIENTES</p>
+  </section>
+
+  <!-- 5 · NIVEL 2: ATRIBUTOS Y MÉTODOS -->
+  <section class="slide" data-level="2">
+    <h2 class="title" data-type>NIVEL 2: ATRIBUTOS Y MÉTODOS</h2>
+    <p class="banner green top a" style="--i:1">UN VEHICULO TIENE DATOS Y SABE HACER ACCIONES</p>
+    <div class="row two">
+      <div class="card c-cyan a" style="--i:2">
+        <h3>ATRIBUTOS</h3>
+        <p class="note">Son los datos o características.</p>
+        <div class="chips">
+          <span class="chip cyan a" style="--i:4">marca</span>
+          <span class="chip cyan a" style="--i:5">modelo</span>
+          <span class="chip cyan a" style="--i:6">velocidad</span>
+        </div>
+      </div>
+      <div class="card c-pink a" style="--i:3">
+        <h3>MÉTODOS</h3>
+        <p class="note">Son las acciones o comportamientos.</p>
+        <div class="chips">
+          <span class="chip pink press-btn a" style="--i:7">Acelerar()</span>
+          <span class="chip pink press-btn a" style="--i:8;--pd:.5s">Frenar()</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · NIVEL 3: LA CLASE -->
+  <section class="slide" data-level="3">
+    <h2 class="title" data-type>NIVEL 3: LA CLASE Vehiculo</h2>
+    <div class="win a" style="--i:1">
+      <div class="win-bar"><span>Program.cs (parte inferior)</span><i></i></div>
+<pre class="code" style="--d:.9s">class Vehiculo
+{
+    public string marca;
+    public string modelo;
+    public int velocidad;
+    public void Acelerar()
+    {
+        velocidad += 10;
+        Console.WriteLine(marca + " " + modelo + " aceleró. Velocidad: " + velocidad + " km/h");
+    }
+    public void Frenar()
+    {
+        velocidad = 0;
+        Console.WriteLine(marca + " " + modelo + " se detuvo.");
+    }
+}</pre>
+    </div>
+  </section>
+
+  <!-- 7 · NIVEL 4: CREAR OBJETOS -->
+  <section class="slide" data-level="4">
+    <h2 class="title" data-type>NIVEL 4: CREAR OBJETOS</h2>
+    <div class="row">
+      <div class="win grow a" style="--i:1">
+        <div class="win-bar"><span>Program.cs (parte superior)</span><i></i></div>
+<pre class="code" style="--d:.9s">Vehiculo v1 = new Vehiculo();
+v1.marca = "Toyota";
+v1.modelo = "Corolla";
+v1.velocidad = 0;
+Vehiculo v2 = new Vehiculo();
+v2.marca = "Chevrolet";
+v2.modelo = "Sail";
+v2.velocidad = 20;
+v1.Acelerar();
+v1.Acelerar();
+v2.Acelerar();
+v1.Frenar();</pre>
+      </div>
+      <div class="col narrow">
+        <div class="card c-pink a" style="--i:3"><i class="spr bob" data-s="car" data-c="#ff3b1f" data-px="6"></i><h3 style="color:#ff3b1f">v1</h3></div>
+        <div class="card c-cyan a" style="--i:4"><i class="spr bob" data-s="car" data-c="#2f6bff" data-px="6"></i><h3 style="color:#4b86ff">v2</h3></div>
+        <p class="note green a" style="--i:6">Dos objetos independientes</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · NIVEL 4: EN LA CONSOLA -->
+  <section class="slide" data-level="4">
+    <h2 class="title" data-type>NIVEL 4: EN LA CONSOLA</h2>
+    <p class="banner yellow top a" style="--i:1"><span class="kw">new</span> reserva memoria: al frenar v1, v2 conserva sus 30 km/h</p>
+    <div class="row">
+      <div class="win term grow a" style="--i:2">
+        <div class="win-bar"><span>Consola</span><i></i></div>
+        <div class="term-body con">
+          <div class="tl out"><span data-type data-speed="16" data-delay="900">Toyota Corolla aceleró. Velocidad: 10 km/h</span></div>
+          <div class="tl out"><span data-type data-speed="16" data-delay="2200">Toyota Corolla aceleró. Velocidad: 20 km/h</span></div>
+          <div class="tl out"><span data-type data-speed="16" data-delay="3500">Chevrolet Sail aceleró. Velocidad: 30 km/h</span></div>
+          <div class="tl out"><span data-type data-speed="16" data-delay="4800">Toyota Corolla se detuvo.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="row states">
+      <div class="card c-pink a" style="--i:3">
+        <h3 style="color:#ff3b1f">v1</h3>
+        <pre class="state">marca     = "Toyota"
+modelo    = "Corolla"
+velocidad = <b class="seq" data-seq="0@0,10@1700,20@3000,0@5600">0</b></pre>
+      </div>
+      <div class="card c-cyan a" style="--i:4">
+        <h3 style="color:#4b86ff">v2</h3>
+        <pre class="state">marca     = "Chevrolet"
+modelo    = "Sail"
+velocidad = <b class="seq" data-seq="20@0,30@4300">30</b></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · NIVEL 5: TU TURNO -->
+  <section class="slide" data-level="5">
+    <h2 class="title" data-type>NIVEL 5: TU TURNO</h2>
+    <div class="row two missions">
+      <div class="card c-yellow a" style="--i:1">
+        <h3 class="mis">MISIÓN 1</h3>
+        <p class="big-p">Agrega un método <code>MostrarDatos()</code> dentro de <code>Vehiculo</code> que imprima la marca, el modelo y la velocidad actual.</p>
+      </div>
+      <div class="card c-green a" style="--i:3">
+        <h3 class="mis">MISIÓN 2</h3>
+        <p class="big-p">Crea un tercer vehículo <code>v3</code> en <code>Program.cs</code>, asígnale datos, acelerarlo una vez y muestra su información.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · NIVEL 5: SOLUCIÓN -->
+  <section class="slide" data-level="5">
+    <h2 class="title" data-type>NIVEL 5: SOLUCIÓN</h2>
+    <div class="win a" style="--i:1">
+      <div class="win-bar"><span>Vehiculo</span><i></i></div>
+<pre class="code" style="--d:.8s">// Dentro de class Vehiculo:
+public void MostrarDatos()
+{
+    Console.WriteLine("Vehículo: " + marca + " " + modelo + " | Velocidad: " + velocidad + " km/h");
+}</pre>
+    </div>
+    <div class="win a" style="--i:3">
+      <div class="win-bar"><span>Program.cs</span><i></i></div>
+<pre class="code" style="--d:1.9s">// En Program.cs:
+Vehiculo v3 = new Vehiculo();
+v3.marca = "Kia";
+v3.modelo = "Rio";
+v3.velocidad = 15;
+v3.Acelerar();
+v3.MostrarDatos();</pre>
+    </div>
+  </section>
+
+  <!-- 11 · KAHOOT -->
+  <section class="slide" data-level="6" data-hud="hearts">
+    <h2 class="title" data-type>¡A JUGAR EL KAHOOT!</h2>
+    <div class="row kahoot">
+      <div class="col grow">
+        <p class="cyan-p a" style="--i:1">Escanea el QR o abre el enlace y demuestra lo que aprendiste.</p>
+        <div class="card c-yellow a" style="--i:2">
+          <h3>ENLACE</h3>
+          <a class="link" href="https://create.kahoot.it/share/c-poo/b786b281-f8d9-4b5e-ac22-06e5418ace5a" target="_blank" rel="noopener">https://create.kahoot.it/share/c-poo/b786b281-f8d9-4b5e-ac22-06e5418ace5a</a>
+        </div>
+        <div class="loot a" style="--i:4">
+          <i class="spr bob" data-s="trophy" data-c="#ffd800" data-px="9"></i>
+          <i class="spr coin" data-s="coin" data-px="9" style="--k:0"></i>
+          <i class="spr coin" data-s="coin" data-px="9" style="--k:1"></i>
+          <i class="spr coin" data-s="coin" data-px="9" style="--k:2"></i>
+        </div>
+      </div>
+      <div class="qr a" style="--i:3"><img src="assets/qr.png" alt="Código QR del Kahoot" width="420" height="420"></div>
+    </div>
+  </section>
+
+</main>
+
+<nav id="nav" aria-label="Navegación">
+  <button id="prev" aria-label="Anterior">◄</button>
+  <span id="count">01/11</span>
+  <button id="next" aria-label="Siguiente">►</button>
+  <button id="fs" aria-label="Pantalla completa">[ ]</button>
+</nav>
+
+<script src="js/main.js"></script>
+</body>
+</html>
